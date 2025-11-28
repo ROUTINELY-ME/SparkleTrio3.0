@@ -14,7 +14,7 @@
             placeholder="Add a new habit/task..."
             /> 
 
-          <button class="primary-btn" onclick="addTask()">Add</button>>
+          <button class="primary-btn" onclick="addTask()">Add</button>
           </div>
 
          <ul id="taskList"></ul>
@@ -150,11 +150,34 @@ function createButton(text, onClickHandler, isDisabled){
                
         }
     function handleCheckChange(index) {
-        tasksData[index].done = true;
+        tasksData[index].done = !taskData[index].done;
         saveTasks();
         renderTasks();
-        updateProgress();
+        updateProgress();    }
+    function handleDeleteClick(index) {
+        if (confirm(`Are you sure you want to delete "${taskdata[index].text}"?`)) {
+            taskData.splice(index, 1);
+            saveTasks();
+            renderTasks();
+            updateProgress();
+        }
     }
+
+    function handleEditClick(index,taskSpan) {
+        const currentText = tasksData[index].text;
+        const newText = propmt("Edit your habit/task",currentText);
+
+        if (newText !==null && newText.trim() !== "" && newText.trim() !== currentText) {
+             taskData[index].text = newText.trim();
+            saveTasks();
+            renderTasks();
+        
+            //No need to update progress, status hasn't changed
+        } else {
+            console.log("No changes made or cancelled.");
+        }
+    }
+
     // Function to handle the "Finish Day & Reset" button
     function finishDay() {
         const total = tasksData.length;
@@ -173,40 +196,10 @@ function createButton(text, onClickHandler, isDisabled){
         } else {
             streak =0;
             localStorage.setItem("streak", 0);
-            streakDisplay.textContent = streak;
+            streakDisplay.textContent = 0;
             alert("You missed some habits. Streak reset.");
         }
-    }
 
-
-    function handleDeleteClick(index) {
-        if (confirm(`Are you sure you want to delete "${taskdata[index].text}"?`)) {
-            taskData.splice(index, 1);
-            saveTasks();
-            renderTasks();
-            updateProgress();
-        }
-    }
-
-    function handleEditClick(index,taskSpan) {
-        const currentText = tasksData[index].text;
-        const newText = propmt("Edit your habit/task",currentText);
-
-        if (newText !==null && newText.trim!() !== "" && newText.trim() !== currentText) {
-             taskData.[index].text = newText.trim();
-            saveTasks();
-            renderTasks();
-            updateProgress();
-            //No need to update progress, status hasn't changed
-        } else {
-            console.log("No changes made or cancelled.");
-        }
-
-    }
-            
-    
-    
-{
     // Reset all task to not done for the next day
     taskData = taskData.map(task => ({
         text: task.text,
